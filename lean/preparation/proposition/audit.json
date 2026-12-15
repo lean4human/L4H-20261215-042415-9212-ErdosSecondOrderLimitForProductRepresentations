@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "空集或单元素集给出零个表示。以 m=4 为例，(2,2) 由严格不等式排除。",
+      "clause": "distinct-factor-pairs",
+      "conclusion": "严格全序为每个无序的不同因子对选出唯一顺序，乘积交换律保证同一乘积。",
+      "definitions": "筛选第一因子严格小于第二因子且乘积等于 m 的元素对，然后取筛后集合的基数。",
+      "dependencies": "Target 使用 Finset.product，Basic 第 16–17 行和 Formal Conjectures 第 35–36 行使用有限集笛卡儿积记号 ×ˢ。",
+      "hypotheses": "两个因子均在 A 中且互不相同。不要求两因子互素，也不限制素因子个数。",
+      "nonvacuity": "在 A={1,2,3,4,6} 中，12 有 (2,6) 与 (3,4) 两种表示，均被计入。",
+      "quantifiers": "对每个候选有限集 A 和给定乘积 m，遍历 A 的笛卡儿积中全部候选对。",
+      "scope_and_credit": "E796 主问题框明确给出 a₁<a₂。该定义按 Bloom 的现代题面定位，可追溯至 Erdős 的乘积表示问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 时区间为空，任何 m 的计数均为零。m=0 的额外实例恒成立。",
+      "clause": "threshold-and-product-domain",
+      "conclusion": "自然数计数少于三与至多两种等价，任一乘积达到三种即使候选集失格。",
+      "definitions": "源文先用 k≥2 定义 g_k(n)，随后只问 g_3(n)。Target 直接固定 repCount A m < 3。",
+      "dependencies": "Basic 第 19–28 行把条件定义为 HasRepBound k，再由 g 3 专门化。固定的 Formal Conjectures 同样先用一般 k。",
+      "hypotheses": "所有候选因子均来自从 1 开始的区间，所以乘积严格为正，零的计数为零。",
+      "nonvacuity": "A={1,2,3,4,6,12} 中 12 由 (1,12)、(2,6)、(3,4) 给出三种表示，故该集失格。",
+      "quantifiers": "对同一个 A，检验所有正整数 m。Lean 扩展为所有自然数 m，包含 m=0。",
+      "scope_and_credit": "现代题面的一般阈值用于定义函数族。开放问句的量词只对实常数存在性和自然数尾部收敛。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 时唯一候选为空集且最大值为零。n=1 时单元素集可行，最大值等于一。",
+      "clause": "finite-attained-maximum",
+      "conclusion": "筛选后的有限族含空集，故自然数上的有限上确界可达，所得数等于最大基数。",
+      "definitions": "Finset.Icc 含两端点，powerset 枚举所有子集，筛选后用 sup Finset.card 求基数最大值。",
+      "dependencies": "Basic 第 26–28 行用同一闭区间与幂集，并写 sup fun A => A.card。Formal Conjectures 第 44–45 行写 sup Finset.card。",
+      "hypotheses": "候选对象是有限集合，可以为空。Lean 允许 n 为零，正整数版题面只用趋于无穷的尾部。",
+      "nonvacuity": "空集保证每个 n 有可行对象，n≥1 时单元素集也可行，每个候选基数至多为 n。",
+      "quantifiers": "对每个正整数 n，候选 A 穷尽从 1 到 n 的所有子集，统一按逐个乘积的阈值筛选。",
+      "scope_and_credit": "E796 给最大可行基数。Er69 给首次强迫出现 p 种表示的阈值。在共同的正整数区间和计数约定下，阈值比最大可行基数大一。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "纳入 n=0 和 n=1 的 Lean 表达式是全定义的，atTop 下任意有限前缀均不影响收敛。",
+      "clause": "center-and-scale",
+      "conclusion": "冻结稿的中心项和归一化尺度均与 E796 主问题框相同，结论采用存在有限实极限。",
+      "definitions": "分子为 g₃(n) 转为实数后减去 n log log n / log n，整个分子再除以 n / log n。",
+      "dependencies": "Basic 第 32–34 行与 Formal Conjectures 第 50–51 行使用相同的实数转换、嵌套对数、分子和除数。",
+      "hypotheses": "Real.log 对应自然对数，归一化的相关除数在 n≥2 时严格为正。",
+      "nonvacuity": "在 n≥2 的尾部，尺度始终为正，可以通过乘除同一尺度从极限回到二阶渐近式。",
+      "quantifiers": "对每个自然数下标 n 定义一个实残差，并在趋于无穷的自然数尾部考察它。",
+      "scope_and_credit": "Er69 页 80 的式（10）将平方对数用于两侧余项。Bloom 主问题框明确采用单对数，并把印刷尺度是笔误写作推测。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 和 n=1 处的 Lean 全定义取值只属于有限前缀，不影响对正整数尾部的判断。",
+      "clause": "eventual-domain-and-logarithms",
+      "conclusion": "两版下标域最终共有同一尾部，因此 Lean 中起点为零的序列给出冻结稿所问的极限。",
+      "definitions": "令 x 为 n 的实数转换，以 Real.log 表示自然对数。实数邻域 nhds c 给出通常的实收敛。",
+      "dependencies": "依赖 Mathlib 的自然数尾滤子、实数邻域及已全定义的实数对数和除法。Basic 第 30–38 行采用同一体系。",
+      "hypotheses": "自然语言的除法只需在 n≥2 的尾部有意义。此时 log n>0，内层对数也是正数。",
+      "nonvacuity": "atTop 的尾部含任意大的自然数。该结论需要实际误差收敛，无法靠移除有限前缀自动成立。",
+      "quantifiers": "Lean 下标类型是 ℕ，Filter.atTop 沿自然数任意充分大的尾部。题面写正整数趋于无穷。",
+      "scope_and_credit": "英中文假设均明确自然对数与正整数尾部。固定 KaTeX 0.19.1 的严格模式已渲染两语题面与假设各 18 个公式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "c 无需预先给定或属于某个有限区间。若存在，实数极限的唯一性由通常实拓扑保证。",
+      "clause": "real-limit-existence",
+      "conclusion": "证明冻结命题回答现代问句为是，否证冻结命题回答为否。这覆盖主问题框的完整是非问句。",
+      "definitions": "Filter.Tendsto 把按自然数下标的归一化残差从 atTop 映到实数邻域滤子 nhds c。",
+      "dependencies": "Basic 第 37–38 行声明同一 Statement。CanonicalTail 第 837–839 行声明其肯定解，并调用余项归约及两个门槛引理。",
+      "hypotheses": "命题没有额外正性前提或指定常数值，要求极限落在 ℝ 中并允许 c=0 或负数。",
+      "nonvacuity": "存在量词不能随着 n 改选 c，且有限实极限不会由渐近主项本身推出。",
+      "quantifiers": "存在一个 c∈ℝ，对全自然数尾部使用同一个 c。等价的邻域表述要求每个正精度都有适用阈值。",
+      "scope_and_credit": "此目标按现代来源的问句登记为开放问题。固定归档证明作为后续肯定解引用，站内已验证状态依赖正式回执。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 和 n=1 处无需为渐近式给误差。取任何对有限前缀的补值都保留这一等价关系。",
+      "clause": "little-o-equivalence",
+      "conclusion": "渐近等式除以 S(n) 得归一化残差趋于 c，残差趋于 c 也能乘回得到原渐近等式。",
+      "definitions": "令中心项为 L(n)，尺度为 S(n)=n/log n。令误差为 (g₃(n)−L(n))/S(n)−c 即得 o(1)。",
+      "dependencies": "等价变形使用自然对数在 n≥2 上的正性与实极限的代数法则。固定声明直接表达变形后的极限。",
+      "hypotheses": "变形在 n≥2 的尾部进行，S(n) 非零，每一步乘除 S(n) 均成立。",
+      "nonvacuity": "主项的相对渐近只给一阶信息。第二尺度上的误差收敛是这里独立要求的结论。",
+      "quantifiers": "渐近式要求有单个实常数 c，且余项沿正整数趋于零。极限式给出同一存在量词。",
+      "scope_and_credit": "这个等价关系对应 Bloom 索引的完整问句。Paul Erdős 在 Er69 式（10）后询问印刷界是否可改进。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5ba364e9abba4f77541ab8087376205c45f336dc8cdb0ca07fd125cd09160364",
+  "repository": "lean4human/L4H-20261215-042415-9212-ErdosSecondOrderLimitForProductRepresentations",
+  "reviewer_operation": "site-review-J7RRxm_a6GSXsxOnz8zlOvU2i4bXXSacKF_8e3_1muU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定的 E796 主问题框恰问 k=3 时、沿正整数、按 n/log n 归一化是否有一个实常数。有限最大值的可达性、不同因子计数和对每个乘积的严格阈值均得到保留。n≥2 时可以双向转换小 o 渐近式与冻结极限，因而证明或否证 Target 都能直接回答完整问句。Er69 印刷第 80 页在式（10）用 c₉n/(log n)² 和 c₁₀n/(log n)² 夹逼阈值 u₃(n)，随后问可否改进。在共同的有限正整数区间和计数约定下 u₃(n)=g₃(n)+1，常数差在两种尺度下均消失。原问题归功于 Paul Erdős，现代明确表述引自 T. F. Bloom 的索引。索引将排字笔误作为推测，并归功于 Quanyu Tang 的下界观察。固定 Formal Conjectures 正文含 sorry，肯定解的具体引用为独立归档的 CanonicalTail 定理。开放问题分类描述明确题源中的提问形式，prior-solution 引用描述后续解答。",
+  "source_digest": "d391fb31835162c879b4a40d1a4b006d2c25e84fc9076788d095fdaa88e96f39",
+  "target_id": "proposition"
+}

@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "fe274fe2d7305220d15de7cebd884630e79f808a63bfc9a2a0b9b0d94434f826",
-      "source": {
-        "revision": "4aad8719be239349f25c6efa0274b18c47c28ead",
-        "path": "README.md",
-        "sha256": "d391fb31835162c879b4a40d1a4b006d2c25e84fc9076788d095fdaa88e96f39",
-        "authors": [
-          "T. F. Bloom"
-        ],
-        "locator": "Erdős Problems, Problem 796, main problem box, the question asking whether the constant second-order term exists.",
-        "prior_credit": "Paul Erdős posed the historical sharpening question in 1969 and gave the leading-order setting. T. F. Bloom’s index states the precise second-order question recorded here and credits Quanyu Tang for an observation on the lower bound. The Formal Conjectures Authors recorded the exact limit as a Lean declaration. The fixed Lean proof establishes the affirmative answer to the indexed normalization."
-      },
       "reading": {
         "en": {
           "statement": "Let $k$ and $n$ be positive integers with $k\\geq 2$. Define $g_k(n)$ as the largest cardinality of a set $A\\subseteq\\{1,\\ldots,n\\}$ such that for every positive integer $m$ there are fewer than $k$ pairs $a_1,a_2\\in A$ with $a_1<a_2$ and $a_1a_2=m$.\n\nDoes there exist a real constant $c$ such that, as $n$ tends to infinity,\n$$g_3(n)=\\frac{n\\log\\log n}{\\log n}+(c+o(1))\\frac{n}{\\log n}.$$\nEquivalently, is there a $c\\in\\mathbb{R}$ for which the following holds?\n$$\\lim_{n\\to\\infty}\\frac{g_3(n)-n\\log\\log n/\\log n}{n/\\log n}=c.$$",
@@ -35,7 +23,43 @@
           "title": "每个乘积至多有两种表示的整数集的二阶极限（埃尔德什问题 796）",
           "value": "形式化这一极限可以固定乘积表示的计数规则和二阶归一化，使肯定证明与否证都能按同一命题核验。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "m=0 的额外检验恒成立。自然数 n=0 给空区间。n=0 与 n=1 的全定义实表达式处在不影响 atTop 的有限前缀，n≥2 时 n/log n 为正。",
+        "correspondence": {
+          "conclusion": "存在一个实数 c，使极值减去 n log log n / log n 后，除以 n / log n 的序列趋于 c。",
+          "correspondence": "两语冻结稿的定义、归一化尺度及实数存在量词与 Target 对应。把小 o 渐近式移项并除以最终为正的尺度，就得到 Lean 写出的极限。",
+          "definitions": "有限笛卡儿积筛选有序的不同因子，按乘积统计，有限幂集筛选后按基数取可达的最大值。",
+          "hypotheses": "一般定义取 k≥2 和正整数 n，所问处固定 k=3。因子取自从 1 开始的自然数区间。分析部分取自然对数。",
+          "reviewer": "site-review-J7RRxm_a6GSXsxOnz8zlOvU2i4bXXSacKF_8e3_1muU",
+          "scope": "完整审核主问题框的单对数问句。Er69 的印刷平方对数区间给出历史背景。固定 Basic 与 CanonicalTail 提供该问句的来源层证明对应。",
+          "source_statement": "E796 主问题框给出正整数区间上的最大可行基数，并询问按 n/log n 计的二阶常数是否存在。Er69 页 80 式（10）与下一句提供历史定位。"
+        },
+        "dependencies": "冻结目标依赖 Mathlib 的有限集积、区间、幂集、筛选和上确界，以及实数自然对数、滤子与邻域。Basic 同定义，CanonicalTail 用余项归约声明肯定解。",
+        "domains": "候选集为 {1,…,n} 的有限子集。Lean 的 n 与乘积下标 m 取自然数，c 和归一化表达式取实数。",
+        "evidence": {
+          "audit_sha256": "c5ad2caf25f931afd567ea89e1b8261b887824ea2bfe4750add67d4a0338539b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5ba364e9abba4f77541ab8087376205c45f336dc8cdb0ca07fd125cd09160364"
+        },
+        "nonvacuity": "每个有限候选族含空集且最大值可达。有些集合实际达到三种表示而被排除，例如 {1,2,3,4,6,12} 的乘积 12。",
+        "preparer": "site-publication-4aad8719be239349f25c6efa0274b18c47c28ead",
+        "reviewer": "site-review-J7RRxm_a6GSXsxOnz8zlOvU2i4bXXSacKF_8e3_1muU",
+        "source_sha256": "d391fb31835162c879b4a40d1a4b006d2c25e84fc9076788d095fdaa88e96f39",
+        "target_digest": "fe274fe2d7305220d15de7cebd884630e79f808a63bfc9a2a0b9b0d94434f826"
+      },
+      "source": {
+        "authors": [
+          "T. F. Bloom"
+        ],
+        "locator": "Erdős Problems, Problem 796, main problem box, the question asking whether the constant second-order term exists.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the historical sharpening question in 1969 and gave the leading-order setting. T. F. Bloom’s index states the precise second-order question recorded here and credits Quanyu Tang for an observation on the lower bound. The Formal Conjectures Authors recorded the exact limit as a Lean declaration. The fixed Lean proof establishes the affirmative answer to the indexed normalization.",
+        "revision": "4aad8719be239349f25c6efa0274b18c47c28ead",
+        "sha256": "d391fb31835162c879b4a40d1a4b006d2c25e84fc9076788d095fdaa88e96f39"
+      },
+      "state": "ready",
+      "target_digest": "fe274fe2d7305220d15de7cebd884630e79f808a63bfc9a2a0b9b0d94434f826"
     }
   }
 }

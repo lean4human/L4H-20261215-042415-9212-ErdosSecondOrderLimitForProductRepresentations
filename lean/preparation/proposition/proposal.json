@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "pairs $a_1,a_2\\in A$ with $a_1<a_2$ and $a_1a_2=m$.",
+      "id": "distinct-factor-pairs",
+      "lean_fragment": "let repCount (A : Finset ℕ) (m : ℕ) : ℕ :=\n  ((A.product A).filter fun pair => pair.1 < pair.2 ∧ pair.1 * pair.2 = m).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every positive integer $m$ there are fewer than $k$ pairs",
+      "id": "threshold-and-product-domain",
+      "lean_fragment": "(fun A => ∀ m : ℕ, repCount A m < 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $g_k(n)$ as the largest cardinality of a set $A\\subseteq\\{1,\\ldots,n\\}$",
+      "id": "finite-attained-maximum",
+      "lean_fragment": "let g3 (n : ℕ) : ℕ := by\n  classical\n  exact ((Finset.Icc (1 : ℕ) n).powerset.filter\n    (fun A => ∀ m : ℕ, repCount A m < 3)).sup Finset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{n\\to\\infty}\\frac{g_3(n)-n\\log\\log n/\\log n}{n/\\log n}=c.$$",
+      "id": "center-and-scale",
+      "lean_fragment": "(fun n : ℕ =>\n      let x : ℝ := n\n      ((g3 n : ℝ) - x * Real.log (Real.log x) / Real.log x) / (x / Real.log x))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All logarithms are natural logarithms. The asymptotic is along positive integers $n\\to\\infty$, and $o(1)$ tends to zero along this sequence.",
+      "id": "eventual-domain-and-logarithms",
+      "lean_fragment": "let x : ℝ := n\n      ((g3 n : ℝ) - x * Real.log (Real.log x) / Real.log x) / (x / Real.log x))\n    Filter.atTop (nhds c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, is there a $c\\in\\mathbb{R}$ for which the following holds?\n$$\\lim_{n\\to\\infty}\\frac{g_3(n)-n\\log\\log n/\\log n}{n/\\log n}=c.$$",
+      "id": "real-limit-existence",
+      "lean_fragment": "∃ c : ℝ,\n  Filter.Tendsto\n    (fun n : ℕ =>\n      let x : ℝ := n\n      ((g3 n : ℝ) - x * Real.log (Real.log x) / Real.log x) / (x / Real.log x))\n    Filter.atTop (nhds c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a real constant $c$ such that, as $n$ tends to infinity,\n$$g_3(n)=\\frac{n\\log\\log n}{\\log n}+(c+o(1))\\frac{n}{\\log n}.$$",
+      "id": "little-o-equivalence",
+      "lean_fragment": "∃ c : ℝ,\n  Filter.Tendsto\n    (fun n : ℕ =>\n      let x : ℝ := n\n      ((g3 n : ℝ) - x * Real.log (Real.log x) / Real.log x) / (x / Real.log x))\n    Filter.atTop (nhds c)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4aad8719be239349f25c6efa0274b18c47c28ead",
+  "reading": {
+    "en": {
+      "contribution": "Lean defines admissible sets using strictly ordered distinct factors, takes the attained maximum of their sizes, and asks whether the naturally normalized residual has a finite real limit.",
+      "credit": "Paul Erdős asked whether his printed bounds could be sharpened in 1969. T. F. Bloom’s Erdős Problems gives the explicit single-logarithm formulation and credits Quanyu Tang for an improved lower-bound observation. The Formal Conjectures Authors recorded the limit, and the fixed lean-proofs archive supplies an affirmative solution.",
+      "motivation": "The first-order asymptotic leaves open whether the next correction for the two-representation maximum settles to a single real constant at the scale in the indexed question.",
+      "statement": "Let $k$ and $n$ be positive integers with $k\\geq 2$. Define $g_k(n)$ as the largest cardinality of a set $A\\subseteq\\{1,\\ldots,n\\}$ such that for every positive integer $m$ there are fewer than $k$ pairs $a_1,a_2\\in A$ with $a_1<a_2$ and $a_1a_2=m$.\n\nDoes there exist a real constant $c$ such that, as $n$ tends to infinity,\n$$g_3(n)=\\frac{n\\log\\log n}{\\log n}+(c+o(1))\\frac{n}{\\log n}.$$\nEquivalently, is there a $c\\in\\mathbb{R}$ for which the following holds?\n$$\\lim_{n\\to\\infty}\\frac{g_3(n)-n\\log\\log n/\\log n}{n/\\log n}=c.$$",
+      "title": "Second-order limit for sets with at most two representations per product (Erdős Problem 796)"
+    },
+    "zh": {
+      "contribution": "Lean 通过严格排序统计不同因子，取可行集合基数的最大值，并将二阶渐近式写成归一化余差存在有限实极限的命题。",
+      "credit": "保罗·埃尔德什于 1969 年询问印刷界能否改进。T. F. Bloom 的《Erdős Problems》明确写出单对数表述，并归功于 Quanyu Tang 关于下界改进的观察。Formal Conjectures 作者记录该极限，固定的 lean-proofs 归档给出肯定解。",
+      "motivation": "已知一阶渐近后，仍可问每个乘积至多有两种表示的极值，在索引给出的二阶尺度下是否收敛到一个确定的常数。",
+      "statement": "设 $k\\geq 2$，且 $k$ 和 $n$ 均为正整数。定义 $g_k(n)$ 为满足下列条件的集合 $A\\subseteq\\{1,\\ldots,n\\}$ 的最大基数。对每个正整数 $m$，满足 $a_1<a_2$ 和 $a_1a_2=m$ 的元素对 $a_1,a_2\\in A$ 少于 $k$ 个。\n\n是否存在实常数 $c$，使得 $n$ 趋于无穷时\n$$g_3(n)=\\frac{n\\log\\log n}{\\log n}+(c+o(1))\\frac{n}{\\log n}.$$\n等价地，是否存在 $c\\in\\mathbb{R}$ 使得\n$$\\lim_{n\\to\\infty}\\frac{g_3(n)-n\\log\\log n/\\log n}{n/\\log n}=c.$$",
+      "title": "每个乘积至多有两种表示的整数集的二阶极限（埃尔德什问题 796）"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-042415-9212-ErdosSecondOrderLimitForProductRepresentations",
+  "review_scope": {
+    "boundary_cases": "m=0 的额外检验恒成立。自然数 n=0 给空区间。n=0 与 n=1 的全定义实表达式处在不影响 atTop 的有限前缀，n≥2 时 n/log n 为正。",
+    "correspondence": {
+      "conclusion": "存在一个实数 c，使极值减去 n log log n / log n 后，除以 n / log n 的序列趋于 c。",
+      "correspondence": "两语冻结稿的定义、归一化尺度及实数存在量词与 Target 对应。把小 o 渐近式移项并除以最终为正的尺度，就得到 Lean 写出的极限。",
+      "definitions": "有限笛卡儿积筛选有序的不同因子，按乘积统计，有限幂集筛选后按基数取可达的最大值。",
+      "hypotheses": "一般定义取 k≥2 和正整数 n，所问处固定 k=3。因子取自从 1 开始的自然数区间。分析部分取自然对数。",
+      "reviewer": "site-review-J7RRxm_a6GSXsxOnz8zlOvU2i4bXXSacKF_8e3_1muU",
+      "scope": "完整审核主问题框的单对数问句。Er69 的印刷平方对数区间给出历史背景。固定 Basic 与 CanonicalTail 提供该问句的来源层证明对应。",
+      "source_statement": "E796 主问题框给出正整数区间上的最大可行基数，并询问按 n/log n 计的二阶常数是否存在。Er69 页 80 式（10）与下一句提供历史定位。"
+    },
+    "dependencies": "冻结目标依赖 Mathlib 的有限集积、区间、幂集、筛选和上确界，以及实数自然对数、滤子与邻域。Basic 同定义，CanonicalTail 用余项归约声明肯定解。",
+    "domains": "候选集为 {1,…,n} 的有限子集。Lean 的 n 与乘积下标 m 取自然数，c 和归一化表达式取实数。",
+    "nonvacuity": "每个有限候选族含空集且最大值可达。有些集合实际达到三种表示而被排除，例如 {1,2,3,4,6,12} 的乘积 12。",
+    "preparer": "site-publication-4aad8719be239349f25c6efa0274b18c47c28ead",
+    "reviewer": "site-review-J7RRxm_a6GSXsxOnz8zlOvU2i4bXXSacKF_8e3_1muU",
+    "source_sha256": "d391fb31835162c879b4a40d1a4b006d2c25e84fc9076788d095fdaa88e96f39",
+    "target_digest": "fe274fe2d7305220d15de7cebd884630e79f808a63bfc9a2a0b9b0d94434f826"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "T. F. Bloom"
+    ],
+    "locator": "Erdős Problems, Problem 796, main problem box, the question asking whether the constant second-order term exists.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the historical sharpening question in 1969 and gave the leading-order setting. T. F. Bloom’s index states the precise second-order question recorded here and credits Quanyu Tang for an observation on the lower bound. The Formal Conjectures Authors recorded the exact limit as a Lean declaration. The fixed Lean proof establishes the affirmative answer to the indexed normalization.",
+    "revision": "4aad8719be239349f25c6efa0274b18c47c28ead",
+    "sha256": "d391fb31835162c879b4a40d1a4b006d2c25e84fc9076788d095fdaa88e96f39"
+  },
+  "source_digest": "d391fb31835162c879b4a40d1a4b006d2c25e84fc9076788d095fdaa88e96f39",
+  "sources": {
+    "README.md": {
+      "sha256": "d391fb31835162c879b4a40d1a4b006d2c25e84fc9076788d095fdaa88e96f39"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet repCount (A : Finset ℕ) (m : ℕ) : ℕ :=\n  ((A.product A).filter fun pair => pair.1 < pair.2 ∧ pair.1 * pair.2 = m).card\nlet g3 (n : ℕ) : ℕ := by\n  classical\n  exact ((Finset.Icc (1 : ℕ) n).powerset.filter\n    (fun A => ∀ m : ℕ, repCount A m < 3)).sup Finset.card\n∃ c : ℝ,\n  Filter.Tendsto\n    (fun n : ℕ =>\n      let x : ℝ := n\n      ((g3 n : ℝ) - x * Real.log (Real.log x) / Real.log x) / (x / Real.log x))\n    Filter.atTop (nhds c)\n)\n",
+    "state": "preparing",
+    "target_digest": "fe274fe2d7305220d15de7cebd884630e79f808a63bfc9a2a0b9b0d94434f826"
+  },
+  "target_id": "proposition"
+}
