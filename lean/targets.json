@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-042415-9212-ErdosSecondOrderLimitForProductRepresentations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "fe274fe2d7305220d15de7cebd884630e79f808a63bfc9a2a0b9b0d94434f826",
+      "source": {
+        "revision": "ef8b88443470623b5664972b3e623426e8ec7904",
+        "path": "README.md",
+        "sha256": "cb0f50394cd46b6f6b40d56385d24881520c68c18dc388e3057ba957aa069960",
+        "authors": [
+          "T. F. Bloom"
+        ],
+        "locator": "Erdős Problems, Problem 796, main problem box, the question asking whether the constant second-order term exists.",
+        "prior_credit": "Paul Erdős posed the historical sharpening question in 1969 and gave the leading-order setting. T. F. Bloom’s index states the precise second-order question recorded here and credits Quanyu Tang for an observation on the lower bound. The Formal Conjectures Authors recorded the exact limit as a Lean declaration. The fixed Lean proof establishes the affirmative answer to the indexed normalization."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $k$ and $n$ be positive integers with $k\\geq 2$. Define $g_k(n)$ as the largest cardinality of a set $A\\subseteq\\{1,\\ldots,n\\}$ such that for every positive integer $m$ there are fewer than $k$ pairs $a_1,a_2\\in A$ with $a_1<a_2$ and $a_1a_2=m$.\n\nDoes there exist a real constant $c$ such that, as $n$ tends to infinity,\n$$g_3(n)=\\frac{n\\log\\log n}{\\log n}+(c+o(1))\\frac{n}{\\log n}.$$\nEquivalently, is there a $c\\in\\mathbb{R}$ for which the following holds?\n$$\\lim_{n\\to\\infty}\\frac{g_3(n)-n\\log\\log n/\\log n}{n/\\log n}=c.$$",
+          "title": "Second-order limit for sets with at most two representations per product (Erdős Problem 796)",
+          "value": "Formalizing the limit fixes the representation count and its normalization so that an affirmative proof or a disproof can be checked against the same question."
+        },
+        "zh": {
+          "statement": "设 $k\\geq 2$，且 $k$ 和 $n$ 均为正整数。定义 $g_k(n)$ 为满足下列条件的集合 $A\\subseteq\\{1,\\ldots,n\\}$ 的最大基数。对每个正整数 $m$，满足 $a_1<a_2$ 和 $a_1a_2=m$ 的元素对 $a_1,a_2\\in A$ 少于 $k$ 个。\n\n是否存在实常数 $c$，使得 $n$ 趋于无穷时\n$$g_3(n)=\\frac{n\\log\\log n}{\\log n}+(c+o(1))\\frac{n}{\\log n}.$$\n等价地，是否存在 $c\\in\\mathbb{R}$ 使得\n$$\\lim_{n\\to\\infty}\\frac{g_3(n)-n\\log\\log n/\\log n}{n/\\log n}=c.$$",
+          "title": "每个乘积至多有两种表示的整数集的二阶极限（埃尔德什问题 796）",
+          "value": "形式化这一极限可以固定乘积表示的计数规则和二阶归一化，使肯定证明与否证都能按同一命题核验。"
+        }
+      }
+    }
+  }
 }
